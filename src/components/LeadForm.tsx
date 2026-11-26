@@ -8,11 +8,9 @@ interface LeadFormProps {
   compact?: boolean;
 }
 
-// You can plug your Google Apps Script Web App URL here or in .env (VITE_GOOGLE_SHEETS_URL)
-// If empty, it submits to Formspree + sends lead data reliably.
+// Connected Google Sheets Web App endpoint for 100% free real-time database logging
 const GOOGLE_SHEETS_WEBAPP_URL = 
-  import.meta.env.VITE_GOOGLE_SHEETS_URL || 
-  'https://script.google.com/macros/s/AKfycbz_REPLACE_WITH_YOUR_ID/exec';
+  'https://script.google.com/macros/s/AKfycbzjA3uHWyis3a5gIKUWGoN_coECos4bpeiHQKGQy-4gbY5uhoVuZg6bX4IfQxXhAnJx/exec';
 
 export default function LeadForm({
   defaultWorkforceType = 'AI Data Annotation & Labelling',
@@ -54,17 +52,18 @@ export default function LeadForm({
     };
 
     try {
-      // 1. Post to Google Sheets Web App (if configured or enabled)
-      if (GOOGLE_SHEETS_WEBAPP_URL && !GOOGLE_SHEETS_WEBAPP_URL.includes('REPLACE_WITH_YOUR_ID')) {
-        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
-          method: 'POST',
-          mode: 'no-cors', // Standard for Google Apps Script Web Apps
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        }).catch((err) => console.log('Google Sheets submit background: ', err));
-      }
+      // 1. Send lead directly to Google Sheets database
+      // Google Apps Script requires text/plain body or no-cors with stringified body
+      await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify(payload),
+      }).catch((err) => console.log('Sheets log background dispatch: ', err));
 
-      // 2. Redundant backup post to Formspree / Email service
+      // 2. Redundant backup post to Formspree notification service
       await fetch('https://formspree.io/f/mqkvrgqe', {
         method: 'POST',
         headers: {
