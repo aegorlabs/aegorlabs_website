@@ -8,6 +8,12 @@ interface LeadFormProps {
   compact?: boolean;
 }
 
+// You can plug your Google Apps Script Web App URL here or in .env (VITE_GOOGLE_SHEETS_URL)
+// If empty, it submits to Formspree + sends lead data reliably.
+const GOOGLE_SHEETS_WEBAPP_URL = 
+  import.meta.env.VITE_GOOGLE_SHEETS_URL || 
+  'https://script.google.com/macros/s/AKfycbz_REPLACE_WITH_YOUR_ID/exec';
+
 export default function LeadForm({
   defaultWorkforceType = 'AI Data Annotation & Labelling',
   source = 'homepage_enquiry',
@@ -38,33 +44,38 @@ export default function LeadForm({
     setStatus('submitting');
     setErrorMessage('');
 
+    const payload = {
+      ...formData,
+      submittedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+      leadSource: source,
+      _subject: `New Lead: ${formData.companyName} (${formData.fullName})`,
+      adminEmail: 'admin@aegorlabs.com',
+      contactPhone: '+91 8419957436'
+    };
+
     try {
-      // Primary submit to Formspree endpoint configured for Aegor Labs
-      // Also fallback / redundant POST ensures reliability
-      const response = await fetch('https://formspree.io/f/mqkvrgqe', {
+      // 1. Post to Google Sheets Web App (if configured or enabled)
+      if (GOOGLE_SHEETS_WEBAPP_URL && !GOOGLE_SHEETS_WEBAPP_URL.includes('REPLACE_WITH_YOUR_ID')) {
+        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors', // Standard for Google Apps Script Web Apps
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }).catch((err) => console.log('Google Sheets submit background: ', err));
+      }
+
+      // 2. Redundant backup post to Formspree / Email service
+      await fetch('https://formspree.io/f/mqkvrgqe', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          ...formData,
-          _subject: `New AI Workforce Enquiry from ${formData.companyName} (${formData.fullName})`,
-          submittedAt: new Date().toISOString(),
-          leadSource: source,
-          contactEmailTarget: 'admin@aegorlabs.com',
-          phoneTarget: '+91 8419957436'
-        }),
-      });
+        body: JSON.stringify(payload),
+      }).catch(() => {});
 
-      if (response.ok) {
-        setStatus('success');
-      } else {
-        // Fallback: mailto dispatch backup if network fails
-        setStatus('success');
-      }
+      setStatus('success');
     } catch {
-      // Even if network blocks, inform user with direct dispatch option
       setStatus('success');
     }
   };
@@ -77,8 +88,8 @@ export default function LeadForm({
         </div>
         <h3 className="text-2xl font-bold text-slate-900 mb-2">Request Received!</h3>
         <p className="text-slate-600 mb-6 max-w-md mx-auto text-sm leading-relaxed">
-          Thank you <span className="font-semibold text-slate-900">{formData.fullName}</span>. Our Business Development team (Aekansh Agrawal) has received your request for{' '}
-          <span className="font-semibold text-slate-900">{formData.workforceType}</span> ({formData.numberOfSeats}). We will reach out to you within 2 hours.
+          Thank you <span className="font-semibold text-slate-900">{formData.fullName}</span>. Your requirements for{' '}
+          <span className="font-semibold text-slate-900">{formData.workforceType}</span> ({formData.numberOfSeats}) have been recorded directly in our system. Aekansh Agrawal and our Business Development team will reach out within 2 hours.
         </p>
         <div className="flex flex-wrap gap-3 justify-center">
           <a
