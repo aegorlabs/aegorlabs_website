@@ -23,12 +23,14 @@ import {
   Check
 } from 'lucide-react';
 import LeadForm from '../components/LeadForm';
+import PartnerCarousel from '../components/PartnerCarousel';
 import {
   WORKFORCE_SERVICES,
   WHY_AEGOR,
   INDUSTRIES,
   HOW_IT_WORKS_STEPS
 } from '../data/workforceData';
+import { caseStudies } from '../data/caseStudies';
 
 export default function Home() {
   const getServiceIcon = (iconName: string) => {
@@ -77,13 +79,9 @@ export default function Home() {
     <div className="bg-white text-slate-900 selection:bg-blue-600 selection:text-white">
       {/* ═══════════════════════════════════════════════════
           SECTION 1 – HERO SECTION
-          Clean, Spacious, Enterprise Grade (Inspired by Sama & TaskUs)
-          Headline: "Your AI Workforce. At a Fraction of the Cost."
-          Subheading: "Get trained AI professionals for data annotation, AI training, data processing and technology operations at highly competitive rates."
-          Main Offer: "5 SEATS. 5 DAYS. ₹0."
+          Clean, Spacious, Enterprise Grade
       ═══════════════════════════════════════════════════ */}
       <section className="relative bg-[#101D35] text-white overflow-hidden pt-20 pb-24 lg:pt-28 lg:pb-32">
-        {/* Subtle Ambient Background Gradients */}
         <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-blue-600/15 rounded-full blur-[160px] pointer-events-none" />
         <div className="absolute bottom-0 left-10 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute inset-0 bg-grid opacity-15 pointer-events-none" />
@@ -93,13 +91,11 @@ export default function Home() {
             
             {/* Left Content (Cols 7) */}
             <div className="lg:col-span-7 space-y-7">
-              {/* Pill Tag */}
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold backdrop-blur-md">
                 <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span className="text-slate-200">AI Solutions · AI Workforce · Technology Services</span>
               </div>
 
-              {/* Headline with clean spacing */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
                 Your AI Workforce.{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400">
@@ -107,12 +103,11 @@ export default function Home() {
                 </span>
               </h1>
 
-              {/* Subheading */}
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
                 Get trained AI professionals for data annotation, AI training, data processing and technology operations at highly competitive rates.
               </p>
 
-              {/* Free Demo Highlight Box: High Contrast, Clean Layout */}
+              {/* Free Demo Highlight Box */}
               <div className="bg-white/5 border border-emerald-500/30 rounded-2xl p-5 sm:p-6 backdrop-blur-md shadow-xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
@@ -138,7 +133,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Action Buttons: Clear, uncluttered */}
+              {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <a
                   href="#free-demo"
@@ -173,10 +168,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Visual Card (Cols 5) - Clean, Uncluttered Pod Card */}
+            {/* Right Visual Card (Cols 5) */}
             <div className="lg:col-span-5">
               <div className="bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-7 backdrop-blur-xl shadow-2xl relative space-y-5">
-                {/* Header */}
                 <div className="flex items-center justify-between pb-4 border-b border-white/10">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 font-bold text-sm">
@@ -192,7 +186,6 @@ export default function Home() {
                   </span>
                 </div>
 
-                {/* Metrics Stack */}
                 <div className="space-y-3">
                   <div className="bg-white/5 rounded-xl p-3.5 border border-white/5 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
@@ -228,7 +221,6 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Brief Quote */}
                 <div className="bg-blue-600/10 border border-blue-500/20 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
                   <p className="italic">
                     "Aegor Labs deployed 15 trained data annotation specialists within 48 hours. Our model training velocity tripled while cutting workforce spend in half."
@@ -238,7 +230,6 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Clean Status Pill */}
                 <div className="pt-2 text-center">
                   <span className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -248,6 +239,106 @@ export default function Home() {
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════
+          FORTUNE 500 & ENTERPRISE CLIENTS CAROUSEL
+      ═══════════════════════════════════════════════════ */}
+      <PartnerCarousel />
+
+      {/* ═══════════════════════════════════════════════════
+          FEATURED PREVIOUS WORKS / CASE STUDIES SHOWCASE
+          Highlighting proven enterprise deliveries
+      ═══════════════════════════════════════════════════ */}
+      <section className="py-24 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div>
+              <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">
+                Proven Track Record
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight text-balance">
+                Selected Works & Enterprise Deployments
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 mt-2 max-w-2xl">
+                See how our trained AI workforce and engineering teams deliver measurable operational impact for global leaders.
+              </p>
+            </div>
+            <Link
+              to="/case-studies"
+              className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors shrink-0"
+            >
+              <span>Explore All Case Studies</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {caseStudies.map((study) => (
+              <div
+                key={study.id}
+                className="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:border-blue-500 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                    <img
+                      src={study.image}
+                      alt={study.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                    />
+                    <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-900 flex items-center gap-1.5 shadow-sm">
+                      <study.icon className="w-3.5 h-3.5 text-blue-600" />
+                      {study.client}
+                    </div>
+                  </div>
+
+                  <div className="p-6">
+                    <span className="text-[11px] font-bold text-blue-600 uppercase tracking-wider block mb-1">
+                      {study.category}
+                    </span>
+                    <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors leading-snug">
+                      {study.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                      {study.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-6 pt-0 border-t border-slate-200/60 mt-auto">
+                  <div className="grid grid-cols-3 gap-2 pt-4 text-center">
+                    {study.metrics.map((m, mIdx) => (
+                      <div key={mIdx}>
+                        <div className="text-sm font-extrabold text-slate-900">{m.value}</div>
+                        <div className="text-[10px] text-slate-500 uppercase tracking-tighter truncate">{m.label}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Trust Banner Callout */}
+          <div className="mt-14 bg-slate-900 rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+            <div className="space-y-1.5 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                <CheckCircle2 className="w-4 h-4" /> 500+ Projects Completed
+              </div>
+              <h3 className="text-2xl font-bold text-white">Need Similar Output Accuracy for Your Models?</h3>
+              <p className="text-slate-400 text-sm max-w-xl">
+                Test our workforce on your datasets with 5 seats for 5 days at zero cost before committing.
+              </p>
+            </div>
+            <a
+              href="#free-demo"
+              className="inline-flex items-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white font-bold px-7 py-3.5 rounded-xl text-sm transition-all shadow-md shrink-0"
+            >
+              Claim 5 Free Demo Seats
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>
@@ -332,7 +423,7 @@ export default function Home() {
                 className="inline-flex items-center justify-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white font-extrabold px-8 py-4 rounded-xl text-sm transition-all shadow-xl hover:shadow-emerald-500/30 uppercase tracking-wider shrink-0"
               >
                 <span>CLAIM YOUR FREE DEMO</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-5 h-5" />
               </a>
             </div>
           </div>
@@ -341,7 +432,6 @@ export default function Home() {
 
       {/* ═══════════════════════════════════════════════════
           SECTION 3 – WORKFORCE SERVICES
-          8 Premium Service Cards
       ═══════════════════════════════════════════════════ */}
       <section id="services" className="py-24 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -364,7 +454,6 @@ export default function Home() {
                 className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-blue-500 hover:shadow-xl transition-all duration-300 group"
               >
                 <div>
-                  {/* Service Visual Preview */}
                   <div className="relative h-40 w-full rounded-xl overflow-hidden mb-5 bg-slate-100">
                     <img
                       src={service.image}
@@ -377,7 +466,6 @@ export default function Home() {
                     </div>
                   </div>
 
-                  {/* Icon & Title */}
                   <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center mb-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     {getServiceIcon(service.icon)}
                   </div>
@@ -390,7 +478,6 @@ export default function Home() {
                     {service.shortDescription}
                   </p>
 
-                  {/* Deliverables snippet */}
                   <div className="space-y-1.5 mb-5">
                     {service.deliverables.slice(0, 3).map((item, i) => (
                       <div key={i} className="flex items-center gap-2 text-xs text-slate-500">
@@ -421,7 +508,6 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Bottom Callout Banner */}
           <div className="mt-14 bg-[#101D35] rounded-2xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
             <div className="space-y-2 text-center md:text-left">
               <h3 className="text-2xl font-bold">Have a Custom AI Workforce Requirement?</h3>
@@ -442,7 +528,6 @@ export default function Home() {
 
       {/* ═══════════════════════════════════════════════════
           SECTION 4 – WHY AEGOR LABS
-          Clean six-card layout
       ═══════════════════════════════════════════════════ */}
       <section id="why-aegor" className="py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -479,7 +564,6 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Pricing Comparison Snippet Banner */}
           <div className="mt-16 bg-slate-100 rounded-2xl p-8 border border-slate-200 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
             <div className="lg:col-span-2">
               <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest">
@@ -603,14 +687,20 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Quick CTA */}
-          <div className="mt-14 text-center">
+          <div className="mt-14 flex flex-col sm:flex-row justify-center items-center gap-4">
+            <Link
+              to="/how-it-works"
+              className="inline-flex items-center gap-2 bg-[#101D35] hover:bg-slate-800 text-white font-bold px-8 py-4 rounded-xl text-sm transition-all shadow-md"
+            >
+              <span>View In-Depth 4-Step Technical Workflow</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
             <a
               href="#enquiry"
               className="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-xl text-sm transition-all shadow-lg hover:shadow-blue-500/20"
             >
-              <span>Start With Step 1: Share Your Requirements</span>
-              <ArrowRight className="w-5 h-5" />
+              <span>Share Your Requirements</span>
+              <ArrowRight className="w-4 h-4" />
             </a>
           </div>
         </div>
@@ -623,7 +713,6 @@ export default function Home() {
         <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Left Info Column (5 cols) */}
             <div className="lg:col-span-5 space-y-7">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest">
                 Priority Fast-Track Response
@@ -640,7 +729,6 @@ export default function Home() {
                 Connect with our workforce architecture team today. Whether you need 5 demo seats or a scalable 100-seat offshore data center, we deliver structured proposals within hours.
               </p>
 
-              {/* Offer recap badge */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-md space-y-2">
                 <div className="text-sm font-bold text-white flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -651,7 +739,6 @@ export default function Home() {
                 </p>
               </div>
 
-              {/* Direct BD Contacts */}
               <div className="space-y-2.5 pt-2">
                 <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                   Direct Business Development Desk
@@ -672,7 +759,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Form Card (7 cols) */}
             <div className="lg:col-span-7">
               <div className="bg-white text-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-200 relative">
                 <div className="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
@@ -699,7 +785,6 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-lg">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Contact Personnel Info */}
               <div className="lg:col-span-7 space-y-4">
                 <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block">
                   Get In Touch Directly
@@ -744,7 +829,6 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Direct Actions Column */}
               <div className="lg:col-span-5 flex flex-col justify-center items-center lg:items-end gap-3">
                 <a
                   href="https://wa.me/918419957436?text=Hi%20Aekansh,%20I%20am%20interested%20in%20Aegor%20Labs%20AI%20Workforce%20and%20the%205-Seat%205-Day%20Free%20Demo."
