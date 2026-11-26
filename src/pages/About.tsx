@@ -1,131 +1,196 @@
-import { Users, Shield, Lightbulb } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, ShieldCheck, Award, Zap } from 'lucide-react';
 
 export default function About() {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 lg:pt-48 lg:pb-32 overflow-hidden bg-slate-900 text-white">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop" 
-            alt="Aegor Labs Team" 
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-transparent"></div>
-        </div>
-        
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-              Engineering the Future of <br />
-              <span className="text-blue-500">Global Enterprise</span>
-            </h1>
-            <p className="text-xl text-slate-300 mb-8 max-w-2xl leading-relaxed">
-              Founded in 2014, Aegor Labs was born from a simple belief: that complex technology should solve complex business problems seamlessly. Today, we are a global collective of engineers, data scientists, and strategists.
-            </p>
+      <section className="relative pt-24 pb-20 lg:pt-32 lg:pb-28 bg-[#101D35] text-white overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-4">
+            About Aegor Labs
+          </span>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+            Affordable, Scalable & Trained <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+              AI Workforce Solutions
+            </span>
+          </h1>
+          <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            Aegor Labs was founded on the conviction that high-quality AI training and data operations shouldn't drain startup and enterprise capital. We bridge high-velocity engineering with rigorous human-in-the-loop intelligence.
+          </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link
+              to="/free-demo"
+              className="bg-[#16A36A] hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-xl text-sm transition-all shadow-md flex items-center gap-2"
+            >
+              <span>Explore 5-Day Free Demo</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/contact"
+              className="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all"
+            >
+              Contact Our BD Team
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Our Story / Mission */}
+      {/* Mission & Brand Positioning */}
       <section className="py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Our Mission</h2>
-              <p className="text-lg text-slate-600 mb-6 leading-relaxed">
-                We empower organizations to navigate the complexities of the digital age. By bridging the gap between cutting-edge research (AI, Web3) and practical enterprise application, we deliver solutions that are not just innovative, but highly reliable and scalable.
+            <div className="space-y-6">
+              <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block">
+                Brand Positioning & Philosophy
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Empowering AI Innovations with Scalable Human Intelligence
+              </h2>
+              <p className="text-slate-600 text-base leading-relaxed">
+                As machine learning and foundational models advance rapidly, the bottleneck is no longer compute—it is high-quality, domain-specific human data. From autonomous driving computer vision to LLM preference tuning (RLHF), raw data requires meticulous human judgment.
               </p>
-              <p className="text-lg text-slate-600 leading-relaxed">
-                Over the past decade, we have grown from a boutique software firm into a multinational technology partner, trusted by Fortune 500s across finance, healthcare, and logistics to architect their most critical systems.
+              <p className="text-slate-600 text-base leading-relaxed">
+                Aegor Labs provides businesses with affordable, trained and scalable workforce pods. By maintaining deep talent hubs and proprietary training pipelines, we provide enterprise-tier output accuracy at a fraction of the cost of legacy outsourcing firms.
               </p>
+
+              <div className="pt-2">
+                <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black shrink-0">
+                    5/5
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-slate-900">Our Signature Primary USP</div>
+                    <div className="text-xs text-slate-600">5 FREE workforce seats for 5 DAYS. No questions asked. No upfront commitment.</div>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div className="grid grid-cols-2 gap-6">
-              <div className="bg-blue-50 p-8 rounded-2xl text-center">
-                <div className="text-4xl font-black text-blue-700 mb-2">12+</div>
-                <div className="text-sm font-semibold text-slate-700 uppercase tracking-wide">Years Experience</div>
+              <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200 text-center">
+                <div className="text-4xl font-black text-blue-600 mb-2">99.5%+</div>
+                <div className="text-xs font-bold text-slate-600 uppercase tracking-wider">Quality SLA Benchmark</div>
               </div>
-              <div className="bg-emerald-50 p-8 rounded-2xl text-center mt-8">
-                <div className="text-4xl font-black text-emerald-700 mb-2">35+</div>
-                <div className="text-sm font-semibold text-slate-700 uppercase tracking-wide">Countries Served</div>
+              <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200 text-center">
+                <div className="text-4xl font-black text-emerald-600 mb-2">24h</div>
+                <div className="text-xs font-bold text-slate-600 uppercase tracking-wider">Rapid Pod Deployment</div>
               </div>
-              <div className="bg-purple-50 p-8 rounded-2xl text-center -mt-8">
-                <div className="text-4xl font-black text-purple-700 mb-2">150+</div>
-                <div className="text-sm font-semibold text-slate-700 uppercase tracking-wide">Enterprise Clients</div>
+              <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200 text-center">
+                <div className="text-4xl font-black text-purple-600 mb-2">50-70%</div>
+                <div className="text-xs font-bold text-slate-600 uppercase tracking-wider">Workforce Cost Savings</div>
               </div>
-              <div className="bg-orange-50 p-8 rounded-2xl text-center">
-                <div className="text-4xl font-black text-orange-700 mb-2">500+</div>
-                <div className="text-sm font-semibold text-slate-700 uppercase tracking-wide">Projects Delivered</div>
+              <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200 text-center">
+                <div className="text-4xl font-black text-amber-500 mb-2">100%</div>
+                <div className="text-xs font-bold text-slate-600 uppercase tracking-wider">Data Provenance & NDA</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Core Values */}
+      {/* Core Principles */}
       <section className="py-24 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Our Core Values</h2>
-            <p className="text-lg text-slate-600">The principles that guide our engineering culture and client relationships.</p>
+            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">
+              Our Operational Pillars
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
+              Why Companies Trust Aegor Labs
+            </h2>
+            <p className="text-slate-600 text-base mt-2">
+              Built on transparency, rigorous quality auditing, and long-term client value.
+            </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-              <Shield className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Uncompromising Quality</h3>
-              <p className="text-slate-600">We adhere to strict international standards. If it goes into production, it is tested, secure, and built to last.</p>
+            <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+              <Award className="w-10 h-10 text-blue-600 mb-4" />
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Domain-Trained Specialists</h3>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                We don't deploy untrained generalists. Every annotator is assessed on spatial accuracy, taxonomy parsing, and domain guidelines before handling client data.
+              </p>
             </div>
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-              <Lightbulb className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Pragmatic Innovation</h3>
-              <p className="text-slate-600">We don't chase trends for the sake of it. We implement new technologies only when they provide measurable ROI.</p>
+
+            <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+              <ShieldCheck className="w-10 h-10 text-emerald-600 mb-4" />
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Strict Information Security</h3>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Data security is non-negotiable. We operate under strict NDAs, clean-desk environments, restricted network access, and zero data leakage policies.
+              </p>
             </div>
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-              <Users className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-xl font-bold text-slate-900 mb-3">True Partnership</h3>
-              <p className="text-slate-600">We view our clients as long-term partners. Your success is our success, and we integrate seamlessly with your internal teams.</p>
+
+            <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+              <Zap className="w-10 h-10 text-amber-500 mb-4" />
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Agile & Elastic Scaling</h3>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Whether you need a surge team of 5 operators for a sprint or 100+ analysts for an annual pipeline, we scale without bureaucratic delays or restrictive lock-ins.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Leadership Team Placeholder */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Global Leadership</h2>
-            <p className="text-lg text-slate-600">Guided by veterans of the technology industry.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { name: 'Dr. Sarah Chen', role: 'Chief Executive Officer', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop' },
-              { name: 'Michael Rodriguez', role: 'Chief Technology Officer', img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=600&auto=format&fit=crop' },
-              { name: 'Elena Rostova', role: 'Head of AI Research', img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600&auto=format&fit=crop' },
-              { name: 'David Kim', role: 'VP of Global Delivery', img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop' },
-            ].map((leader, i) => (
-              <div key={i} className="text-center group">
-                <div className="relative w-48 h-48 mx-auto mb-4 overflow-hidden rounded-full border-4 border-slate-50 shadow-lg">
-                  <img src={leader.img} alt={leader.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">{leader.name}</h3>
-                <p className="text-blue-600 font-medium">{leader.role}</p>
+      {/* Leadership & Commercial Desk Contact */}
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">
+            Commercial Leadership
+          </span>
+          <h2 className="text-3xl font-extrabold text-slate-900 mb-4">
+            Connect Directly With Our Team
+          </h2>
+          <p className="text-slate-600 text-sm mb-10 max-w-xl mx-auto leading-relaxed">
+            Have a custom requirement, request for proposal (RFP), or specific tooling requirements? Contact our Business Development desk directly.
+          </p>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 max-w-xl mx-auto text-left shadow-sm">
+            <div className="flex items-center gap-4 mb-4">
+              <div className="w-14 h-14 rounded-2xl bg-[#101D35] text-white flex items-center justify-center font-black text-xl">
+                AA
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">Aekansh Agrawal</h3>
+                <p className="text-xs text-blue-600 font-semibold">Business Development Team · Aegor Labs</p>
+              </div>
+            </div>
 
-      {/* CTA */}
-      <section className="py-20 bg-blue-700 text-white text-center">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-6">Ready to transform your business?</h2>
-          <p className="text-xl text-blue-100 mb-8">Join the hundreds of enterprises that trust Aegor Labs with their most critical systems.</p>
-          <Link to="/contact" className="inline-block bg-white text-blue-700 font-bold px-8 py-4 rounded-lg shadow-lg hover:bg-slate-50 transition-colors">
-            Get in Touch
-          </Link>
+            <div className="space-y-2 text-sm text-slate-700 pt-3 border-t border-slate-200">
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-slate-900">Direct Phone:</span>
+                <a href="tel:+918419957436" className="text-blue-600 hover:underline">+91 8419957436</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-slate-900">Email:</span>
+                <a href="mailto:admin@aegorlabs.com" className="text-blue-600 hover:underline">admin@aegorlabs.com</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-slate-900">Website:</span>
+                <a href="http://www.aegorlabs.com" className="text-blue-600 hover:underline">www.aegorlabs.com</a>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-slate-200 flex flex-wrap gap-3">
+              <a
+                href="https://wa.me/918419957436?text=Hi%20Aekansh,%20I%20am%20interested%20in%20Aegor%20Labs."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all"
+              >
+                Chat on WhatsApp
+              </a>
+              <Link
+                to="/free-demo"
+                className="bg-[#101D35] hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all"
+              >
+                Request 5 Free Seats
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

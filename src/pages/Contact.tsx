@@ -1,115 +1,134 @@
-import { Mail, MapPin, Globe2, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, CheckCircle2, ShieldCheck, Clock } from 'lucide-react';
+import LeadForm from '../components/LeadForm';
 
 export default function Contact() {
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Header */}
-      <div className="bg-slate-900 py-24 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-6">Let's Build the Future</h1>
-          <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-            Ready to scale your enterprise? Our team of experts is standing by to discuss your next major digital transformation.
+      {/* Header Banner */}
+      <section className="bg-[#101D35] py-20 text-white relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-4">
+            Direct Commercial Line · Aegor Labs
+          </span>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+            Let's Build Your AI Workforce
+          </h1>
+          <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Connect with our business development leadership to structure dedicated AI data squads, request quotation matrices, or claim your 5-day free demo.
           </p>
         </div>
-      </div>
+      </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 pb-24">
+      {/* Main Container */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 pb-24 relative z-20">
         <div className="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col lg:flex-row border border-slate-200">
           
-          {/* Form Section */}
+          {/* Form Section (60%) */}
           <div className="lg:w-3/5 p-8 md:p-12">
-            <h2 className="text-3xl font-bold text-slate-900 mb-2">Send us a message</h2>
-            <p className="text-slate-600 mb-8">Fill out the form below and a solutions architect will get back to you within 24 hours.</p>
-            
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium text-slate-700 mb-2">First Name</label>
-                  <input type="text" id="firstName" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all" placeholder="John" />
-                </div>
-                <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium text-slate-700 mb-2">Last Name</label>
-                  <input type="text" id="lastName" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all" placeholder="Doe" />
-                </div>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">Work Email</label>
-                  <input type="email" id="email" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all" placeholder="john@company.com" />
-                </div>
-                <div>
-                  <label htmlFor="company" className="block text-sm font-medium text-slate-700 mb-2">Company Name</label>
-                  <input type="text" id="company" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all" placeholder="Acme Corp" />
-                </div>
-              </div>
-              
-              <div>
-                <label htmlFor="interest" className="block text-sm font-medium text-slate-700 mb-2">Area of Interest</label>
-                <select id="interest" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all bg-white">
-                  <option>AI & Machine Learning</option>
-                  <option>Generative AI</option>
-                  <option>Blockchain & Web3</option>
-                  <option>Custom Software Development</option>
-                  <option>Other / General Inquiry</option>
-                </select>
-              </div>
-              
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">Project Details</label>
-                <textarea id="message" rows={5} className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all" placeholder="Tell us a bit about what you're looking to build..."></textarea>
-              </div>
-              
-              <button type="button" className="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold text-lg py-4 rounded-lg shadow-md transition-all flex items-center justify-center">
-                Submit Inquiry <ArrowRight className="ml-2 w-5 h-5" />
-              </button>
-            </form>
+            <div className="mb-8">
+              <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">
+                Enquiry & Demo Application
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Share Your Workforce Specifications
+              </h2>
+              <p className="text-slate-600 text-sm mt-1">
+                Complete the details below. Our Business Development team will prepare a tailored proposal within 2 hours.
+              </p>
+            </div>
+
+            <LeadForm source="contact_page_form" />
           </div>
           
-          {/* Contact Info Section */}
-          <div className="lg:w-2/5 bg-slate-900 text-white p-8 md:p-12 flex flex-col justify-between">
+          {/* Official Contact Persona & Company Desk (40%) */}
+          <div className="lg:w-2/5 bg-[#101D35] text-white p-8 md:p-12 flex flex-col justify-between">
             <div>
-              <h3 className="text-2xl font-bold mb-8">Contact Information</h3>
+              <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full mb-6">
+                <CheckCircle2 className="w-3.5 h-3.5" /> 5-Day Free Demo Eligible
+              </div>
+
+              <h3 className="text-2xl font-bold mb-2">Direct Contact Details</h3>
+              <p className="text-slate-400 text-xs mb-8">
+                Speak directly with our commercial decision-maker with zero intermediary delays.
+              </p>
               
-              <div className="space-y-8">
-                <div className="flex items-start">
-                  <Mail className="w-6 h-6 text-blue-400 mt-1 shrink-0" />
-                  <div className="ml-4">
-                    <h4 className="text-sm font-medium text-slate-400 uppercase tracking-wider mb-1">Email Us</h4>
-                    <a href="mailto:admin@aegorlabs.com" className="text-lg hover:text-blue-400 transition-colors">admin@aegorlabs.com</a>
+              <div className="space-y-6">
+                <div className="p-4 bg-white/5 border border-white/10 rounded-2xl">
+                  <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    Contact Person
+                  </div>
+                  <div className="text-lg font-bold text-white mt-1">
+                    Aekansh Agrawal
+                  </div>
+                  <div className="text-xs text-blue-400 font-semibold">
+                    Business Development Team · Aegor Labs
                   </div>
                 </div>
-                
-                <div className="flex items-start">
-                  <Globe2 className="w-6 h-6 text-blue-400 mt-1 shrink-0" />
-                  <div className="ml-4">
-                    <h4 className="text-sm font-medium text-slate-400 uppercase tracking-wider mb-1">Global Headquarters</h4>
-                    <p className="text-lg text-slate-300">
-                      1200 Tech Hub Blvd<br />
-                      Suite 400<br />
-                      San Francisco, CA 94107
-                    </p>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-emerald-400" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Phone & WhatsApp</h4>
+                    <a href="tel:+918419957436" className="text-base font-bold text-white hover:text-emerald-400 transition-colors block mt-0.5">
+                      +91 8419957436
+                    </a>
+                    <span className="text-xs text-slate-400">Direct mobile & instant WhatsApp desk</span>
                   </div>
                 </div>
-                
-                <div className="flex items-start">
-                  <MapPin className="w-6 h-6 text-blue-400 mt-1 shrink-0" />
-                  <div className="ml-4">
-                    <h4 className="text-sm font-medium text-slate-400 uppercase tracking-wider mb-1">European Office</h4>
-                    <p className="text-lg text-slate-300">
-                      Silicon Allee 45<br />
-                      10119 Berlin, Germany
+
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-blue-400" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Official Email</h4>
+                    <a href="mailto:admin@aegorlabs.com" className="text-base font-bold text-white hover:text-blue-400 transition-colors block mt-0.5">
+                      admin@aegorlabs.com
+                    </a>
+                    <span className="text-xs text-slate-400">Guaranteed 2-hour response window</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
+                    <Globe className="w-5 h-5 text-purple-400" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Web Portal</h4>
+                    <a href="http://www.aegorlabs.com" className="text-base font-bold text-white hover:text-purple-400 transition-colors block mt-0.5">
+                      www.aegorlabs.com
+                    </a>
+                    <span className="text-xs text-slate-400">Enterprise AI Workforce Solutions</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5 text-amber-400" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Delivery Operations</h4>
+                    <p className="text-sm text-slate-300 mt-0.5">
+                      Aegor Labs Technology Centers<br />
+                      India & Global Offshore Support
                     </p>
                   </div>
                 </div>
               </div>
             </div>
             
-            <div className="mt-12 pt-8 border-t border-slate-800">
-              <p className="text-slate-400">
-                Are you an existing client? <br />
-                Please use the <a href="#" className="text-blue-400 hover:underline">Support Portal</a> for priority technical assistance.
-              </p>
+            <div className="mt-8 pt-6 border-t border-slate-800 space-y-2 text-xs text-slate-400">
+              <div className="flex items-center gap-2 text-slate-300">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>NDA & Confidentiality Agreements signed prior to kickoff.</span>
+              </div>
+              <div className="flex items-center gap-2 text-slate-300">
+                <Clock className="w-4 h-4 text-blue-400 shrink-0" />
+                <span>Workforce deployment achievable within 24 to 48 hours.</span>
+              </div>
             </div>
           </div>
           
