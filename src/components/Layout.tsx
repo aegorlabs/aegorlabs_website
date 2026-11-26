@@ -30,21 +30,23 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-slate-900 bg-white">
-      {/* Clean White Main Navbar (No Topmost Bar) */}
+      {/* Clean White Main Navbar */}
       <nav
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm py-3.5'
-            : 'bg-white border-b border-slate-100 py-4.5'
+            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm py-3'
+            : 'bg-white border-b border-slate-100 py-3.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 shrink-0">
-              <div className="w-10 h-10 rounded-xl bg-[#101D35] flex items-center justify-center text-white font-extrabold text-xl shadow-md border border-slate-800">
-                A
-              </div>
+              <img
+                src="/logo/logo.png"
+                alt="Aegor Labs Logo"
+                className="h-10 sm:h-11 w-auto object-contain rounded-lg"
+              />
               <div className="flex flex-col">
                 <span className="font-extrabold text-xl tracking-tight text-[#101D35] leading-none">
                   AEGOR LABS
@@ -131,9 +133,11 @@ export default function Layout({ children }: { children: ReactNode }) {
             {/* Brand Column */}
             <div className="lg:col-span-2 space-y-4">
               <Link to="/" className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
-                  A
-                </div>
+                <img
+                  src="/logo/logo.png"
+                  alt="Aegor Labs"
+                  className="h-10 w-auto object-contain rounded-lg bg-white/10 p-1"
+                />
                 <div className="flex flex-col">
                   <span className="font-extrabold text-lg tracking-tight text-white">
                     AEGOR LABS
