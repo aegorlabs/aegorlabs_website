@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
-  Sparkles,
   ShieldCheck,
   Zap,
   Users,
@@ -35,23 +34,23 @@ export default function Home() {
   const getServiceIcon = (iconName: string) => {
     switch (iconName) {
       case 'Scan':
-        return <Scan className="w-6 h-6 text-blue-600" />;
+        return <Scan className="w-5 h-5 text-blue-600" />;
       case 'Database':
-        return <Database className="w-6 h-6 text-blue-600" />;
+        return <Database className="w-5 h-5 text-blue-600" />;
       case 'Brain':
-        return <Brain className="w-6 h-6 text-blue-600" />;
+        return <Brain className="w-5 h-5 text-blue-600" />;
       case 'Sparkles':
-        return <Sparkles className="w-6 h-6 text-blue-600" />;
+        return <Zap className="w-5 h-5 text-blue-600" />;
       case 'Layers':
-        return <Layers className="w-6 h-6 text-blue-600" />;
+        return <Layers className="w-5 h-5 text-blue-600" />;
       case 'Headphones':
-        return <Headphones className="w-6 h-6 text-blue-600" />;
+        return <Headphones className="w-5 h-5 text-blue-600" />;
       case 'Globe':
-        return <Globe className="w-6 h-6 text-blue-600" />;
+        return <Globe className="w-5 h-5 text-blue-600" />;
       case 'ShieldCheck':
-        return <ShieldCheck className="w-6 h-6 text-blue-600" />;
+        return <ShieldCheck className="w-5 h-5 text-blue-600" />;
       default:
-        return <Brain className="w-6 h-6 text-blue-600" />;
+        return <Brain className="w-5 h-5 text-blue-600" />;
     }
   };
 
@@ -78,28 +77,30 @@ export default function Home() {
     <div className="bg-white text-slate-900 selection:bg-blue-600 selection:text-white">
       {/* ═══════════════════════════════════════════════════
           SECTION 1 – HERO SECTION
+          Clean, Spacious, Enterprise Grade (Inspired by Sama & TaskUs)
           Headline: "Your AI Workforce. At a Fraction of the Cost."
           Subheading: "Get trained AI professionals for data annotation, AI training, data processing and technology operations at highly competitive rates."
-          Offer: "5 SEATS. 5 DAYS. ₹0."
+          Main Offer: "5 SEATS. 5 DAYS. ₹0."
       ═══════════════════════════════════════════════════ */}
-      <section className="relative bg-[#101D35] text-white overflow-hidden pt-24 pb-20 lg:pt-32 lg:pb-32">
-        {/* Ambient background glows */}
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-[450px] h-[450px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
+      <section className="relative bg-[#101D35] text-white overflow-hidden pt-20 pb-24 lg:pt-28 lg:pb-32">
+        {/* Subtle Ambient Background Gradients */}
+        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-blue-600/15 rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute bottom-0 left-10 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute inset-0 bg-grid opacity-15 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+            
             {/* Left Content (Cols 7) */}
-            <div className="lg:col-span-7 space-y-8">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div className="lg:col-span-7 space-y-7">
+              {/* Pill Tag */}
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span className="text-slate-200">AI Solutions · AI Workforce · Technology Services</span>
               </div>
 
-              {/* Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-balance">
+              {/* Headline with clean spacing */}
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
                 Your AI Workforce.{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400">
                   At a Fraction of the Cost.
@@ -107,153 +108,152 @@ export default function Home() {
               </h1>
 
               {/* Subheading */}
-              <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
                 Get trained AI professionals for data annotation, AI training, data processing and technology operations at highly competitive rates.
               </p>
 
-              {/* Main Offer Highlight Box */}
-              <div className="bg-gradient-to-r from-emerald-950/80 to-[#101D35] border border-emerald-500/40 rounded-2xl p-6 sm:p-7 backdrop-blur-lg shadow-xl relative overflow-hidden group">
-                <div className="absolute -top-12 -right-12 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-all"></div>
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                  <div>
-                    <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-widest mb-1.5">
-                      <Gift className="w-4 h-4" /> Limited Availability Offer
+              {/* Free Demo Highlight Box: High Contrast, Clean Layout */}
+              <div className="bg-white/5 border border-emerald-500/30 rounded-2xl p-5 sm:p-6 backdrop-blur-md shadow-xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                      <Gift className="w-3.5 h-3.5" /> Primary Offer
                     </div>
-                    <div className="text-3xl sm:text-4xl font-black text-white tracking-tight flex items-baseline gap-2">
+                    <div className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2">
                       <span>5 SEATS. 5 DAYS.</span>
-                      <span className="text-emerald-400 text-3xl sm:text-4xl">₹0.</span>
+                      <span className="text-emerald-400">₹0.</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+                    <p className="text-xs text-slate-300">
                       No Questions Asked. No Upfront Commitment.
                     </p>
                   </div>
+
                   <a
                     href="#free-demo"
-                    className="shrink-0 inline-flex items-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-xl transition-all shadow-lg hover:shadow-emerald-500/20 text-sm"
+                    className="self-start sm:self-auto inline-flex items-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-md shrink-0"
                   >
-                    Claim 5 Free Seats
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Claim 5 Free Seats</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
 
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              {/* Action Buttons: Clear, uncluttered */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <a
                   href="#free-demo"
-                  className="inline-flex items-center justify-center gap-2 bg-[#2563EB] hover:bg-blue-700 text-white font-bold px-7 py-4 rounded-xl text-base transition-all shadow-lg hover:shadow-blue-600/30 text-center"
+                  className="inline-flex items-center justify-center gap-2 bg-[#2563EB] hover:bg-blue-600 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition-all shadow-md text-center"
                 >
                   <span>Get 5 Free Demo Seats</span>
-                  <ArrowRight className="w-5 h-5" />
+                  <ArrowRight className="w-4 h-4" />
                 </a>
 
                 <a
                   href="#services"
-                  className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-7 py-4 rounded-xl text-base transition-all text-center"
+                  className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition-all text-center"
                 >
                   <span>Explore Our Services</span>
                 </a>
               </div>
 
-              {/* Trust Micro-Metrics */}
-              <div className="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 text-slate-400 text-xs sm:text-sm font-medium">
-                <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+              {/* Micro Trust Strip */}
+              <div className="pt-4 border-t border-white/10 flex flex-wrap gap-6 text-slate-400 text-xs font-medium">
+                <div className="flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>24-Hour Deployment</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                <div className="flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>99.5% Accuracy SLA</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                <div className="flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>SOC 2 & NDA Protected</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Visual / Hero Card (Cols 5) */}
+            {/* Right Visual Card (Cols 5) - Clean, Uncluttered Pod Card */}
             <div className="lg:col-span-5">
-              <div className="relative">
-                {/* Main Hero Card Container */}
-                <div className="bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl relative">
-                  {/* Card Header */}
-                  <div className="flex items-center justify-between pb-5 border-b border-white/10">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                        <Users className="w-5 h-5" />
-                      </div>
+              <div className="bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-7 backdrop-blur-xl shadow-2xl relative space-y-5">
+                {/* Header */}
+                <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 font-bold text-sm">
+                      <Users className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-white">Dedicated AI Pod</h4>
+                      <p className="text-xs text-slate-400">Enterprise AI Workforce</p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    Active Pod
+                  </span>
+                </div>
+
+                {/* Metrics Stack */}
+                <div className="space-y-3">
+                  <div className="bg-white/5 rounded-xl p-3.5 border border-white/5 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <Scan className="w-4 h-4 text-sky-400 shrink-0" />
                       <div>
-                        <h4 className="text-sm font-bold text-white">Dedicated AI Pod</h4>
-                        <p className="text-xs text-slate-400">Full-Stack Data Operations</p>
+                        <div className="text-[11px] text-slate-400">Current Task</div>
+                        <div className="text-xs font-semibold text-white">3D LiDAR & Video Bounding Box</div>
                       </div>
                     </div>
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                      Active Pod #04
-                    </span>
+                    <span className="text-xs font-mono font-bold text-emerald-400">99.8% QA</span>
                   </div>
 
-                  {/* Operational Metrics Stack */}
-                  <div className="space-y-4 my-6">
-                    <div className="bg-white/5 rounded-xl p-4 border border-white/5 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <Scan className="w-5 h-5 text-sky-400" />
-                        <div>
-                          <div className="text-xs text-slate-400">Current Task</div>
-                          <div className="text-sm font-semibold text-white">LiDAR 3D Annotation & QA</div>
-                        </div>
+                  <div className="bg-white/5 rounded-xl p-3.5 border border-white/5 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <Brain className="w-4 h-4 text-purple-400 shrink-0" />
+                      <div>
+                        <div className="text-[11px] text-slate-400">Alignment Loop</div>
+                        <div className="text-xs font-semibold text-white">RLHF Prompt & Rubric Scoring</div>
                       </div>
-                      <span className="text-xs font-mono font-bold text-emerald-400">99.8% Accuracy</span>
                     </div>
-
-                    <div className="bg-white/5 rounded-xl p-4 border border-white/5 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <Brain className="w-5 h-5 text-purple-400" />
-                        <div>
-                          <div className="text-xs text-slate-400">Domain Alignment</div>
-                          <div className="text-sm font-semibold text-white">RLHF Instruction Tuning</div>
-                        </div>
-                      </div>
-                      <span className="text-xs font-mono font-bold text-blue-400">Turnaround &lt; 4h</span>
-                    </div>
-
-                    <div className="bg-white/5 rounded-xl p-4 border border-white/5 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <TrendingDown className="w-5 h-5 text-emerald-400" />
-                        <div>
-                          <div className="text-xs text-slate-400">Cost Savings Impact</div>
-                          <div className="text-sm font-semibold text-white">Client Budget Optimization</div>
-                        </div>
-                      </div>
-                      <span className="text-xs font-bold text-emerald-400">-65% Cost</span>
-                    </div>
+                    <span className="text-xs font-mono font-bold text-blue-400">&lt; 4h SLA</span>
                   </div>
 
-                  {/* Interactive Quote / Micro-Testimonial */}
-                  <div className="bg-gradient-to-br from-blue-600/20 to-transparent border border-blue-500/30 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
-                    <p className="italic">
-                      "Aegor Labs deployed 15 trained data annotation specialists within 48 hours. Our model training velocity tripled while cutting workforce spend in half."
-                    </p>
-                    <div className="mt-2 text-right font-semibold text-white">
-                      — Head of ML, Autonomous Systems
+                  <div className="bg-white/5 rounded-xl p-3.5 border border-white/5 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <TrendingDown className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <div>
+                        <div className="text-[11px] text-slate-400">Cost Savings Impact</div>
+                        <div className="text-xs font-semibold text-white">Client Budget Optimization</div>
+                      </div>
                     </div>
+                    <span className="text-xs font-bold text-emerald-400">-65% Cost</span>
                   </div>
                 </div>
 
-                {/* Floating Free Seats Pill */}
-                <div className="absolute -bottom-5 -left-4 sm:-left-6 bg-emerald-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 border border-emerald-400/40">
-                  <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
-                  <span>5 Free Seats Ready For Immediate Onboarding</span>
+                {/* Brief Quote */}
+                <div className="bg-blue-600/10 border border-blue-500/20 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
+                  <p className="italic">
+                    "Aegor Labs deployed 15 trained data annotation specialists within 48 hours. Our model training velocity tripled while cutting workforce spend in half."
+                  </p>
+                  <div className="mt-1.5 text-right font-semibold text-white text-[11px]">
+                    — Head of ML, Autonomous Systems
+                  </div>
+                </div>
+
+                {/* Clean Status Pill */}
+                <div className="pt-2 text-center">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    5 Free Seats Available for Immediate Onboarding
+                  </span>
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════
           SECTION 2 – FREE DEMO PROMOTION
-          Prominent Section
           Headline: "Try Before You Hire."
           Display: 5 Workforce Seats | 5 Days | 100% Free
           CTA: CLAIM YOUR FREE DEMO
@@ -266,10 +266,10 @@ export default function Home() {
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-4">
               Zero Risk · 100% Verification
             </span>
-            <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 text-balance">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 text-balance">
               Try Before You Hire.
             </h2>
-            <p className="text-lg text-slate-300 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               We are so confident in our workforce training and output quality that we eliminate all your upfront hesitation. Test our team on your real datasets with zero financial commitment.
             </p>
           </div>
@@ -329,10 +329,10 @@ export default function Home() {
               </div>
               <a
                 href="#enquiry"
-                className="inline-flex items-center justify-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white font-extrabold px-8 py-4 rounded-xl text-base transition-all shadow-xl hover:shadow-emerald-500/30 uppercase tracking-wider shrink-0"
+                className="inline-flex items-center justify-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white font-extrabold px-8 py-4 rounded-xl text-sm transition-all shadow-xl hover:shadow-emerald-500/30 uppercase tracking-wider shrink-0"
               >
                 <span>CLAIM YOUR FREE DEMO</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -341,15 +341,7 @@ export default function Home() {
 
       {/* ═══════════════════════════════════════════════════
           SECTION 3 – WORKFORCE SERVICES
-          8 Premium Service Cards:
-          - AI Data Annotation and Labelling
-          - AI Data Collection
-          - LLM Training and Evaluation
-          - RLHF Operations
-          - Data Processing and Validation
-          - Audio Transcription
-          - Multilingual Data Operations
-          - Quality Assurance and AI Operations
+          8 Premium Service Cards
       ═══════════════════════════════════════════════════ */}
       <section id="services" className="py-24 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -360,7 +352,7 @@ export default function Home() {
             <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4 text-balance">
               Enterprise AI Workforce Services
             </h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
               End-to-end data operations staffed with vetted specialists trained on industry-standard annotation platforms and strict QA protocols.
             </p>
           </div>
@@ -386,20 +378,20 @@ export default function Home() {
                   </div>
 
                   {/* Icon & Title */}
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center mb-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     {getServiceIcon(service.icon)}
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
                     {service.title}
                   </h3>
 
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
                     {service.shortDescription}
                   </p>
 
                   {/* Deliverables snippet */}
-                  <div className="space-y-1.5 mb-6">
+                  <div className="space-y-1.5 mb-5">
                     {service.deliverables.slice(0, 3).map((item, i) => (
                       <div key={i} className="flex items-center gap-2 text-xs text-slate-500">
                         <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
@@ -420,7 +412,7 @@ export default function Home() {
 
                   <a
                     href="#enquiry"
-                    className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-md transition-colors"
+                    className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-md transition-colors"
                   >
                     5 Free Seats
                   </a>
@@ -450,14 +442,7 @@ export default function Home() {
 
       {/* ═══════════════════════════════════════════════════
           SECTION 4 – WHY AEGOR LABS
-          Clean six-card layout:
-          - Highly Competitive Pricing
-          - Trained Workforce
-          - Flexible Team Sizes
-          - Quick Deployment
-          - Quality-Focused Operations
-          - Dedicated Business Support
-          Message: "Reduce Your Workforce Costs Without Compromising on Productivity."
+          Clean six-card layout
       ═══════════════════════════════════════════════════ */}
       <section id="why-aegor" className="py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -468,7 +453,7 @@ export default function Home() {
             <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4 text-balance">
               Reduce Your Workforce Costs Without Compromising on Productivity.
             </h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
               We eliminate the traditional operational bottlenecks of offshore outsourcing by combining rigorous technical training, transparent metrics, and flexible contract models.
             </p>
           </div>
@@ -479,11 +464,11 @@ export default function Home() {
                 key={idx}
                 className="bg-slate-50 border border-slate-200 rounded-2xl p-8 hover:bg-white hover:border-blue-500 hover:shadow-xl transition-all duration-300 group"
               >
-                <div className="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
                   {getWhyIcon(card.icon)}
                 </div>
 
-                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">
+                <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
                   {card.title}
                 </h3>
 
@@ -518,12 +503,6 @@ export default function Home() {
 
       {/* ═══════════════════════════════════════════════════
           SECTION 5 – INDUSTRIES WE SERVE
-          - AI and Machine Learning Companies
-          - Data Annotation Companies
-          - Technology Companies
-          - AI Startups
-          - Research Organisations
-          - BPO and Outsourcing Companies
       ═══════════════════════════════════════════════════ */}
       <section id="industries" className="py-24 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -534,7 +513,7 @@ export default function Home() {
             <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4 text-balance">
               Industries We Serve
             </h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
               Empowering specialized teams across the artificial intelligence and enterprise technology spectrum.
             </p>
           </div>
@@ -576,10 +555,6 @@ export default function Home() {
 
       {/* ═══════════════════════════════════════════════════
           SECTION 6 – HOW IT WORKS
-          Three simple steps:
-          1. Share your workforce requirements.
-          2. Experience our 5-day free demo.
-          3. Scale your team according to your needs.
       ═══════════════════════════════════════════════════ */}
       <section id="how-it-works" className="py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -590,7 +565,7 @@ export default function Home() {
             <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4 text-balance">
               How It Works
             </h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
               Launch your dedicated AI workforce in three transparent, frictionless steps.
             </p>
           </div>
@@ -632,7 +607,7 @@ export default function Home() {
           <div className="mt-14 text-center">
             <a
               href="#enquiry"
-              className="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-xl text-base transition-all shadow-lg hover:shadow-blue-500/20"
+              className="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-xl text-sm transition-all shadow-lg hover:shadow-blue-500/20"
             >
               <span>Start With Step 1: Share Your Requirements</span>
               <ArrowRight className="w-5 h-5" />
@@ -643,42 +618,32 @@ export default function Home() {
 
       {/* ═══════════════════════════════════════════════════
           SECTION 7 – LEAD GENERATION
-          Headline: "Let's Build Your Workforce."
-          Fields:
-          - Full Name
-          - Company Name
-          - Business Email
-          - Contact Number
-          - Required Workforce Type
-          - Number of Seats
-          - Project Details
-          Button: REQUEST A CALLBACK
       ═══════════════════════════════════════════════════ */}
       <section id="enquiry" className="py-24 bg-gradient-to-b from-slate-900 to-[#101D35] text-white relative overflow-hidden">
         <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             {/* Left Info Column (5 cols) */}
-            <div className="lg:col-span-5 space-y-8">
+            <div className="lg:col-span-5 space-y-7">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest">
                 Priority Fast-Track Response
               </span>
 
-              <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white text-balance">
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white text-balance">
                 Let's Build Your{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
                   Workforce.
                 </span>
               </h2>
 
-              <p className="text-slate-300 text-base leading-relaxed">
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
                 Connect with our workforce architecture team today. Whether you need 5 demo seats or a scalable 100-seat offshore data center, we deliver structured proposals within hours.
               </p>
 
               {/* Offer recap badge */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-md space-y-3">
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-md space-y-2">
                 <div className="text-sm font-bold text-white flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Free 5-Day Trial Activation Included
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
@@ -687,14 +652,14 @@ export default function Home() {
               </div>
 
               {/* Direct BD Contacts */}
-              <div className="space-y-3 pt-2">
+              <div className="space-y-2.5 pt-2">
                 <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                   Direct Business Development Desk
                 </div>
                 <div className="text-sm text-slate-200">
                   <span className="font-bold text-white">Aekansh Agrawal</span> · Business Development Team
                 </div>
-                <div className="flex flex-col sm:flex-row gap-4 text-sm text-slate-300">
+                <div className="flex flex-col sm:flex-row gap-4 text-xs sm:text-sm text-slate-300">
                   <a href="tel:+918419957436" className="flex items-center gap-2 hover:text-white transition-colors">
                     <Phone className="w-4 h-4 text-emerald-400" />
                     <span>+91 8419957436</span>
@@ -709,7 +674,7 @@ export default function Home() {
 
             {/* Right Form Card (7 cols) */}
             <div className="lg:col-span-7">
-              <div className="bg-white text-slate-900 rounded-3xl p-8 sm:p-10 shadow-2xl border border-slate-200 relative">
+              <div className="bg-white text-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-200 relative">
                 <div className="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
                   <div>
                     <h3 className="text-xl font-bold text-slate-900">Workforce Enquiry & Free Demo</h3>
@@ -729,12 +694,6 @@ export default function Home() {
 
       {/* ═══════════════════════════════════════════════════
           SECTION 8 – CONTACT
-          Contact Person: Aekansh Agrawal
-          Business Development Team, Aegor Labs
-          Phone: +91 8419957436
-          Email: admin@aegorlabs.com
-          Website: www.aegorlabs.com
-          WhatsApp Button integration
       ═══════════════════════════════════════════════════ */}
       <section id="contact" className="py-20 bg-slate-100 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -745,7 +704,7 @@ export default function Home() {
                 <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block">
                   Get In Touch Directly
                 </span>
-                <h3 className="text-3xl font-extrabold text-slate-900">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                   Ready to optimize your AI operations?
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed max-w-xl">
@@ -755,13 +714,13 @@ export default function Home() {
                 <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                     <div className="text-xs font-bold text-slate-400 uppercase">Contact Person</div>
-                    <div className="font-bold text-slate-900 text-base mt-0.5">Aekansh Agrawal</div>
+                    <div className="font-bold text-slate-900 text-sm mt-0.5">Aekansh Agrawal</div>
                     <div className="text-xs text-blue-600 font-medium">Business Development Team · Aegor Labs</div>
                   </div>
 
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                     <div className="text-xs font-bold text-slate-400 uppercase">Direct Phone & WhatsApp</div>
-                    <a href="tel:+918419957436" className="font-bold text-slate-900 text-base mt-0.5 hover:text-blue-600 block transition-colors">
+                    <a href="tel:+918419957436" className="font-bold text-slate-900 text-sm mt-0.5 hover:text-blue-600 block transition-colors">
                       +91 8419957436
                     </a>
                     <div className="text-xs text-emerald-600 font-medium">Available Mon–Sat · 9am–8pm IST</div>
@@ -769,7 +728,7 @@ export default function Home() {
 
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                     <div className="text-xs font-bold text-slate-400 uppercase">Official Email</div>
-                    <a href="mailto:admin@aegorlabs.com" className="font-bold text-slate-900 text-base mt-0.5 hover:text-blue-600 block transition-colors">
+                    <a href="mailto:admin@aegorlabs.com" className="font-bold text-slate-900 text-sm mt-0.5 hover:text-blue-600 block transition-colors">
                       admin@aegorlabs.com
                     </a>
                     <div className="text-xs text-slate-500 font-medium">&lt; 2-hour response time</div>
@@ -777,7 +736,7 @@ export default function Home() {
 
                   <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                     <div className="text-xs font-bold text-slate-400 uppercase">Official Web Portal</div>
-                    <a href="http://www.aegorlabs.com" className="font-bold text-slate-900 text-base mt-0.5 hover:text-blue-600 block transition-colors">
+                    <a href="http://www.aegorlabs.com" className="font-bold text-slate-900 text-sm mt-0.5 hover:text-blue-600 block transition-colors">
                       www.aegorlabs.com
                     </a>
                     <div className="text-xs text-slate-500 font-medium">Secure SSL & Encrypted</div>
@@ -786,12 +745,12 @@ export default function Home() {
               </div>
 
               {/* Direct Actions Column */}
-              <div className="lg:col-span-5 flex flex-col justify-center items-center lg:items-end gap-4">
+              <div className="lg:col-span-5 flex flex-col justify-center items-center lg:items-end gap-3">
                 <a
                   href="https://wa.me/918419957436?text=Hi%20Aekansh,%20I%20am%20interested%20in%20Aegor%20Labs%20AI%20Workforce%20and%20the%205-Seat%205-Day%20Free%20Demo."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20ba59] text-white font-extrabold px-8 py-4 rounded-xl text-base transition-all shadow-lg hover:shadow-green-500/20"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-extrabold px-7 py-3.5 rounded-xl text-sm transition-all shadow-lg hover:shadow-green-500/20"
                 >
                   <MessageCircleIcon className="w-5 h-5 fill-white" />
                   <span>Chat With Aekansh on WhatsApp</span>
@@ -799,13 +758,13 @@ export default function Home() {
 
                 <a
                   href="tel:+918419957436"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#101D35] hover:bg-slate-800 text-white font-bold px-8 py-3.5 rounded-xl text-sm transition-all shadow-md"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#101D35] hover:bg-slate-800 text-white font-bold px-7 py-3 rounded-xl text-xs sm:text-sm transition-all shadow-md"
                 >
                   <Phone className="w-4 h-4 text-emerald-400" />
                   <span>Call +91 8419957436</span>
                 </a>
 
-                <p className="text-xs text-slate-500 text-center lg:text-right max-w-xs">
+                <p className="text-xs text-slate-500 text-center lg:text-right max-w-xs pt-1">
                   NDA signed upon request before any dataset preview or workflow briefing.
                 </p>
               </div>
