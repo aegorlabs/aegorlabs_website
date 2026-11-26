@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import WhatsAppButton from './WhatsAppButton';
 
@@ -10,7 +10,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -30,63 +30,50 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-slate-900 bg-white">
-      {/* 
-        Single Unified Enterprise Header:
-        Dark navy background matches the hero section seamlessly.
-        No jarring dual-color sandwich or overlapping bars.
-      */}
-      <header
+      {/* Clean White Main Navbar (No Topmost Bar) */}
+      <nav
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#101D35]/95 backdrop-blur-md shadow-lg border-b border-white/10 py-3.5'
-            : 'bg-[#101D35] border-b border-white/10 py-4.5'
+            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm py-3.5'
+            : 'bg-white border-b border-slate-100 py-4.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
-            
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3 shrink-0 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center text-white font-black text-xl shadow-md border border-white/15 group-hover:scale-105 transition-transform">
+            <Link to="/" className="flex items-center gap-3 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#101D35] flex items-center justify-center text-white font-extrabold text-xl shadow-md border border-slate-800">
                 A
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-xl tracking-tight text-white leading-none">
+                <span className="font-extrabold text-xl tracking-tight text-[#101D35] leading-none">
                   AEGOR LABS
                 </span>
-                <span className="text-[10px] text-slate-400 font-semibold tracking-wider uppercase mt-1">
-                  AI Workforce & Data Ops
+                <span className="text-[10px] text-slate-500 font-semibold tracking-wider uppercase mt-1">
+                  AI Solutions · AI Workforce · Tech Services
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
                   to={link.to}
-                  className="text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                  className="text-sm font-semibold text-slate-600 hover:text-[#101D35] transition-colors"
                 >
                   {link.label}
                 </Link>
               ))}
-            </nav>
+            </div>
 
-            {/* Right Action Bar */}
-            <div className="hidden lg:flex items-center gap-5">
-              <a
-                href="tel:+918419957436"
-                className="text-xs font-semibold text-slate-300 hover:text-white transition-colors"
-              >
-                +91 8419957436
-              </a>
-
+            {/* Single Right Action */}
+            <div className="hidden lg:flex items-center gap-4">
               <Link
                 to="/free-demo"
-                className="inline-flex items-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white text-xs font-bold px-4.5 py-2.5 rounded-xl transition-all shadow-md hover:shadow-emerald-500/20"
+                className="inline-flex items-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-all shadow-sm hover:shadow"
               >
-                <Sparkles className="w-3.5 h-3.5" />
                 <span>Claim 5 Free Seats</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -96,42 +83,38 @@ export default function Layout({ children }: { children: ReactNode }) {
             <div className="lg:hidden flex items-center">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-slate-300 hover:text-white p-2"
+                className="text-slate-700 hover:text-slate-900 p-2"
                 aria-label="Toggle Navigation Menu"
               >
                 {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
             </div>
-
           </div>
         </div>
 
         {/* Mobile Navigation Dropdown */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-[#0d172a] border-t border-white/10 px-4 pt-4 pb-6 space-y-2 mt-3">
+          <div className="lg:hidden bg-white border-t border-slate-100 shadow-xl px-4 pt-4 pb-6 space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.to}
-                className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/5"
+                className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
               >
                 {link.label}
               </Link>
             ))}
-            <div className="pt-3 border-t border-white/10 space-y-2">
+            <div className="pt-3 border-t border-slate-100">
               <Link
                 to="/free-demo"
                 className="block text-center bg-[#16A36A] text-white font-bold py-3 rounded-xl text-sm shadow-md"
               >
                 Claim 5 Free Demo Seats (₹0)
               </Link>
-              <div className="text-center text-xs text-slate-400 pt-1">
-                Call: <a href="tel:+918419957436" className="text-white hover:underline">+91 8419957436</a>
-              </div>
             </div>
           </div>
         )}
-      </header>
+      </nav>
 
       {/* Main Content Area */}
       <main className="flex-grow">
