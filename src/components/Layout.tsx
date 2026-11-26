@@ -22,8 +22,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   const navLinks = [
     { label: 'Services', to: '/services' },
+    { label: 'How It Works', to: '/how-it-works' },
     { label: 'Why Aegor', to: '/#why-aegor' },
-    { label: 'How It Works', to: '/#how-it-works' },
     { label: 'About', to: '/about' },
     { label: 'Contact', to: '/contact' },
   ];
@@ -185,6 +185,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               <ul className="space-y-2.5 text-sm">
                 <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
                 <li><Link to="/services" className="hover:text-white transition-colors">Services</Link></li>
+                <li><Link to="/how-it-works" className="hover:text-white transition-colors">How It Works</Link></li>
                 <li><Link to="/free-demo" className="text-emerald-400 font-semibold hover:text-emerald-300 transition-colors">Free Demo (5 Seats)</Link></li>
                 <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
                 <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
