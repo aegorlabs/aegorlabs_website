@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, Gift } from 'lucide-react';
+import { Menu, X, ArrowRight, Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import WhatsAppButton from './WhatsAppButton';
 
@@ -30,78 +30,63 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-slate-900 bg-white">
-      {/* Top Banner: Minimal, Ultra-Clean */}
-      <div className="bg-[#101D35] text-white text-xs py-2 px-4 border-b border-white/10 hidden md:block">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold text-[11px]">
-              <Gift className="w-3 h-3" /> 5 SEATS · 5 DAYS · ₹0
-            </span>
-            <span className="text-slate-300">
-              Try our trained AI workforce with zero upfront commitment.
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-xs">
-            <a href="tel:+918419957436" className="text-slate-300 hover:text-white transition-colors">
-              +91 8419957436
-            </a>
-            <span className="text-slate-600">·</span>
-            <a
-              href="https://wa.me/918419957436?text=Hi%20Aekansh,%20I%20am%20interested%20in%20Aegor%20Labs%20AI%20Workforce."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-emerald-400 hover:text-emerald-300 font-semibold"
-            >
-              WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navbar: Clean, Spacious, Enterprise */}
-      <nav
+      {/* 
+        Single Unified Enterprise Header:
+        Dark navy background matches the hero section seamlessly.
+        No jarring dual-color sandwich or overlapping bars.
+      */}
+      <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm py-3.5'
-            : 'bg-white border-b border-slate-100 py-4.5'
+            ? 'bg-[#101D35]/95 backdrop-blur-md shadow-lg border-b border-white/10 py-3.5'
+            : 'bg-[#101D35] border-b border-white/10 py-4.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
+            
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3 shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-[#101D35] flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+            <Link to="/" className="flex items-center gap-3 shrink-0 group">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center text-white font-black text-xl shadow-md border border-white/15 group-hover:scale-105 transition-transform">
                 A
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-lg tracking-tight text-[#101D35] leading-none">
+                <span className="font-extrabold text-xl tracking-tight text-white leading-none">
                   AEGOR LABS
                 </span>
-                <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase mt-0.5">
-                  AI Workforce & Solutions
+                <span className="text-[10px] text-slate-400 font-semibold tracking-wider uppercase mt-1">
+                  AI Workforce & Data Ops
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
                   to={link.to}
-                  className="text-sm font-semibold text-slate-600 hover:text-[#101D35] transition-colors"
+                  className="text-sm font-semibold text-slate-300 hover:text-white transition-colors"
                 >
                   {link.label}
                 </Link>
               ))}
-            </div>
+            </nav>
 
-            {/* Single High-Impact Action */}
-            <div className="hidden lg:flex items-center gap-4">
+            {/* Right Action Bar */}
+            <div className="hidden lg:flex items-center gap-5">
+              <a
+                href="tel:+918419957436"
+                className="text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+              >
+                +91 8419957436
+              </a>
+
               <Link
                 to="/free-demo"
-                className="inline-flex items-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-sm hover:shadow"
+                className="inline-flex items-center gap-2 bg-[#16A36A] hover:bg-emerald-600 text-white text-xs font-bold px-4.5 py-2.5 rounded-xl transition-all shadow-md hover:shadow-emerald-500/20"
               >
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Claim 5 Free Seats</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -111,38 +96,42 @@ export default function Layout({ children }: { children: ReactNode }) {
             <div className="lg:hidden flex items-center">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-slate-700 hover:text-slate-900 p-2"
+                className="text-slate-300 hover:text-white p-2"
                 aria-label="Toggle Navigation Menu"
               >
                 {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
             </div>
+
           </div>
         </div>
 
         {/* Mobile Navigation Dropdown */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-slate-100 shadow-xl px-4 pt-4 pb-6 space-y-2">
+          <div className="lg:hidden bg-[#0d172a] border-t border-white/10 px-4 pt-4 pb-6 space-y-2 mt-3">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.to}
-                className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/5"
               >
                 {link.label}
               </Link>
             ))}
-            <div className="pt-3 border-t border-slate-100">
+            <div className="pt-3 border-t border-white/10 space-y-2">
               <Link
                 to="/free-demo"
                 className="block text-center bg-[#16A36A] text-white font-bold py-3 rounded-xl text-sm shadow-md"
               >
                 Claim 5 Free Demo Seats (₹0)
               </Link>
+              <div className="text-center text-xs text-slate-400 pt-1">
+                Call: <a href="tel:+918419957436" className="text-white hover:underline">+91 8419957436</a>
+              </div>
             </div>
           </div>
         )}
-      </nav>
+      </header>
 
       {/* Main Content Area */}
       <main className="flex-grow">
