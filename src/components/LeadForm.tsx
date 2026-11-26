@@ -205,6 +205,7 @@ export default function LeadForm({
             onChange={handleChange}
             className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-all"
           >
+            <option value="AI Video Annotation & Tracking">AI Video Annotation & Tracking (🔥 Trending)</option>
             <option value="AI Data Annotation & Labelling">AI Data Annotation and Labelling</option>
             <option value="AI Data Collection">AI Data Collection</option>
             <option value="LLM Training & Evaluation">LLM Training and Evaluation</option>

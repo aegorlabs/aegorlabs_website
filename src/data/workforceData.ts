@@ -8,30 +8,32 @@ export interface WorkforceService {
   icon: string;
   stats: string;
   image: string;
+  trending?: boolean;
 }
 
 export const WORKFORCE_SERVICES: WorkforceService[] = [
+  {
+    id: 'ai-video-annotation-tracking',
+    title: 'AI Video Annotation & Tracking',
+    shortDescription: 'Frame-by-frame object tracking, temporal keypoints, action recognition, 3D cuboids, and multi-camera re-identification (Re-ID).',
+    longDescription: 'The frontier of modern vision AI. We provide high-throughput continuous video annotation with frame-by-frame interpolation, optical flow alignment, and temporal action boundary tagging across high-frame-rate 4K, drone, and security footage.',
+    deliverables: ['Continuous Multi-Object Tracking (MOT)', 'Temporal Action & Event Segmentation', 'Frame-by-Frame Keypoint & Pose Interpolation', 'Multi-Camera Re-Identification (Re-ID)'],
+    useCases: ['Autonomous Driving & ADAS Video Streams', 'Sports Analytics & Player Tracking', 'Security & Smart Surveillance AI', 'Robotics & Physical AI Teleoperation'],
+    icon: 'Video',
+    stats: '🔥 #1 Trending Service',
+    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80',
+    trending: true
+  },
   {
     id: 'ai-data-annotation-labelling',
     title: 'AI Data Annotation & Labelling',
     shortDescription: 'High-precision bounding boxes, polygon segmentation, 3D LiDAR point clouds, keypoint tagging, and semantic segmentation.',
     longDescription: 'Pixel-perfect, multi-pass verified annotation across computer vision datasets. We prepare production-ready ground truth data for autonomous driving, robotics, medical imaging, and aerial surveillance with 99.5%+ QA accuracy.',
-    deliverables: ['Bounding Boxes & Rotated Polygons', 'Semantic & Instance Segmentation', '3D Cuboids & LiDAR Point Clouds', 'Video Object Tracking & Frame Tagging'],
+    deliverables: ['Bounding Boxes & Rotated Polygons', 'Semantic & Instance Segmentation', '3D Cuboids & LiDAR Point Clouds', 'Pixel-Level Masking & Tagging'],
     useCases: ['Autonomous Vehicles & ADAS', 'Robotics & Factory Vision', 'Medical Imaging Diagnostics', 'Retail Shelf Recognition'],
     icon: 'Scan',
     stats: '99.5% Quality SLA',
     image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    id: 'ai-data-collection',
-    title: 'AI Data Collection',
-    shortDescription: 'Diverse multimodal real-world datasets across global geographies, demographics, accents, and custom environmental conditions.',
-    longDescription: 'Targeted field and online data collection at scale. From bespoke facial biometric datasets, background acoustics, to specialized OCR text across regional scripts, collected with strict legal consent and ethical provenance.',
-    deliverables: ['Multimodal Audio & Speech Recordings', 'Bespoke Photographic & Video Datasets', 'Sensor, IoT & Wearable Time-Series Data', 'Domain-Specific Documents & Scans'],
-    useCases: ['Voice Biometrics & Smart Assistants', 'Edge AI Camera Verification', 'Localized Search & E-Commerce', 'Drone & Remote Sensing Models'],
-    icon: 'Database',
-    stats: '150+ Domains Covered',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'llm-training-evaluation',
@@ -54,6 +56,17 @@ export const WORKFORCE_SERVICES: WorkforceService[] = [
     icon: 'Sparkles',
     stats: 'Subject Matter Experts',
     image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'ai-data-collection',
+    title: 'AI Data Collection',
+    shortDescription: 'Diverse multimodal real-world datasets across global geographies, demographics, accents, and custom environmental conditions.',
+    longDescription: 'Targeted field and online data collection at scale. From bespoke facial biometric datasets, background acoustics, to specialized OCR text across regional scripts, collected with strict legal consent and ethical provenance.',
+    deliverables: ['Multimodal Audio & Speech Recordings', 'Bespoke Photographic & Video Datasets', 'Sensor, IoT & Wearable Time-Series Data', 'Domain-Specific Documents & Scans'],
+    useCases: ['Voice Biometrics & Smart Assistants', 'Edge AI Camera Verification', 'Localized Search & E-Commerce', 'Drone & Remote Sensing Models'],
+    icon: 'Database',
+    stats: '150+ Domains Covered',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'data-processing-validation',

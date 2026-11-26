@@ -20,7 +20,8 @@ import {
   TrendingDown,
   Gift,
   Building,
-  Check
+  Check,
+  Video
 } from 'lucide-react';
 import LeadForm from '../components/LeadForm';
 import PartnerCarousel from '../components/PartnerCarousel';
@@ -35,6 +36,8 @@ import { caseStudies } from '../data/caseStudies';
 export default function Home() {
   const getServiceIcon = (iconName: string) => {
     switch (iconName) {
+      case 'Video':
+        return <Video className="w-5 h-5 text-blue-600" />;
       case 'Scan':
         return <Scan className="w-5 h-5 text-blue-600" />;
       case 'Database':
@@ -461,7 +464,9 @@ export default function Home() {
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-2.5 right-2.5 bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold px-2 py-0.5 rounded-md">
+                    <div className={`absolute top-2.5 right-2.5 backdrop-blur-sm text-[11px] font-bold px-2 py-0.5 rounded-md ${
+                      service.trending ? 'bg-amber-500 text-slate-950 font-black shadow-md' : 'bg-slate-900/80 text-white'
+                    }`}>
                       {service.stats}
                     </div>
                   </div>
